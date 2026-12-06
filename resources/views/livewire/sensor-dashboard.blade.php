@@ -417,7 +417,7 @@
                     <div class="graph-panel" :style="open ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
                         <div style="overflow:hidden;">
                             <div class="graph-inner">
-                                @if ($isGauge && $isLocal)
+                                @if ($isGauge)
                                     <template x-if="open">
                                         <img src="/gauge/snapshot?t={{ $device->last_seen_at?->timestamp }}" alt="Latest gauge shot"
                                              style="display:block; width:100%; max-width:240px; margin:0 auto 8px; border-radius:6px; image-rendering:auto;">

@@ -28,7 +28,7 @@ A skipped reading stores nothing; if readings keep failing, the device goes offl
 | Enum migration | `database/migrations/2026_12_06_000001_add_gauge_camera_to_device_type_enum.php` |
 | Dashboard card (temp + read confidence, shown first) | `resources/views/livewire/sensor-dashboard.blade.php` (`$isGauge`), ordering in `app/Livewire/SensorDashboard.php` |
 | Latest annotated shot (file) | `storage/app/private/gauge/latest.jpg` |
-| Latest annotated shot (browser, local network only) | `/gauge/snapshot`, also shown in the card's expand panel |
+| Latest annotated shot (browser, public) | `/gauge/snapshot`, also shown in the card's expand panel |
 | Warnings (camera down, low confidence, unconfirmed jump) | `storage/logs/laravel.log` |
 
 The gauge is excluded from the dashboard's "Average" temperature.
