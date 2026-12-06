@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Device extends Model
 {
+    public const TYPE_TH_SENSOR    = 'th_sensor';
+    public const TYPE_POWER_SWITCH = 'power_switch';
+    public const TYPE_WATER_SENSOR = 'water_sensor';
+    public const TYPE_UNKNOWN      = 'unknown';
+
     protected $fillable = [
         'ieee_address',
         'friendly_name',

@@ -14,12 +14,12 @@ Schedule::call(fn () => app(\App\Services\EventService::class)->checkScheduledEv
 // Water sensors report rarely (only on state change / heartbeat), so they get a 24h grace period.
 Schedule::call(function () {
     \App\Models\Device::where('is_online', true)
-        ->where('type', 'water_sensor')
+        ->where('type', \App\Models\Device::TYPE_WATER_SENSOR)
         ->where('last_seen_at', '<', now()->subHours(24))
         ->update(['is_online' => false]);
 
     \App\Models\Device::where('is_online', true)
-        ->where('type', '!=', 'water_sensor')
+        ->where('type', '!=', \App\Models\Device::TYPE_WATER_SENSOR)
         ->where('last_seen_at', '<', now()->subMinutes(40))
         ->update(['is_online' => false]);
 })->everyMinute();

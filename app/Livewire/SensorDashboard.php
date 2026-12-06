@@ -81,7 +81,7 @@ class SensorDashboard extends Component
         if (request()->hasHeader('CF-Connecting-IP')) return;
 
         $device = Device::find($deviceId);
-        if (!$device || $device->type !== 'power_switch') return;
+        if (!$device || $device->type !== Device::TYPE_POWER_SWITCH) return;
 
         $current  = $device->latestReading?->raw_payload['state'] ?? 'OFF';
         $newState = $current === 'ON' ? 'OFF' : 'ON';
@@ -105,7 +105,7 @@ class SensorDashboard extends Component
         if (request()->hasHeader('CF-Connecting-IP')) return;
 
         $device = Device::find($deviceId);
-        if (!$device || $device->type !== 'power_switch') return;
+        if (!$device || $device->type !== Device::TYPE_POWER_SWITCH) return;
 
         try {
             $mqtt = new MqttClient(

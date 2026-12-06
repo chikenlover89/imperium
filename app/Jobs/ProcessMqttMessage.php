@@ -59,10 +59,10 @@ class ProcessMqttMessage
                 ->pluck('name')
                 ->all();
             $deviceType = match(true) {
-                in_array('temperature', $features) => 'th_sensor',
-                in_array('power', $features)       => 'power_switch',
-                in_array('water_leak', $features)  => 'water_sensor',
-                default                             => 'unknown',
+                in_array('temperature', $features) => Device::TYPE_TH_SENSOR,
+                in_array('power', $features)       => Device::TYPE_POWER_SWITCH,
+                in_array('water_leak', $features)  => Device::TYPE_WATER_SENSOR,
+                default                            => Device::TYPE_UNKNOWN,
             };
 
             Device::updateOrCreate(
@@ -95,7 +95,7 @@ class ProcessMqttMessage
         // Auto-create device if it appeared before bridge/devices sync
         $device = Device::firstOrCreate(
             ['friendly_name' => $friendlyName],
-            ['type' => 'unknown', 'is_online' => true]
+            ['type' => Device::TYPE_UNKNOWN, 'is_online' => true]
         );
 
         $device->markSeen();

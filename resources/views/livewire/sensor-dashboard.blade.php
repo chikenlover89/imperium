@@ -64,8 +64,8 @@
                     $online  = $device->is_online;
                     $raw     = $reading?->raw_payload ?? [];
 
-                    $isPlug        = $device->type === 'power_switch';
-                    $isWaterSensor = $device->type === 'water_sensor';
+                    $isPlug        = $device->type === \App\Models\Device::TYPE_POWER_SWITCH;
+                    $isWaterSensor = $device->type === \App\Models\Device::TYPE_WATER_SENSOR;
 
                     $lq      = $raw['linkquality'] ?? 0;
                     $lqPct   = round($lq / 255 * 100);
