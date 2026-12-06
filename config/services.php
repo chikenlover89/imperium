@@ -35,4 +35,35 @@ return [
         ],
     ],
 
+    // Android "IP Webcam" app pointed at a round dial thermometer
+    'gauge_camera' => [
+        'url'          => env('GAUGE_CAMERA_URL', 'http://192.168.8.83:8081'),
+        'name'         => env('GAUGE_CAMERA_NAME', 'Boiler Gauge'),
+        'settle_secs'  => 3,    // wait after torch + focus before taking the shot
+        'min_contrast' => 15,   // below this the needle wasn't clearly found (dark, glare, camera moved)
+
+        // A change bigger than max_jump (°C) since a reading less than jump_window_mins old
+        // is re-checked with a second shot; it's stored only if both shots agree within confirm_tolerance.
+        'max_jump'           => 10,
+        'jump_window_mins'   => 15,
+        'confirm_delay_secs' => 5,
+        'confirm_tolerance'  => 3,
+
+        // Pixel coordinates in the camera's full-resolution shot (1920x1080).
+        // Run `php artisan gauge:read` and check storage/app/private/gauge/latest.jpg after moving the camera.
+        'calibration' => [
+            'center'    => [955, 931],  // needle pivot
+            'min_point' => [915, 962],  // 0 mark
+            'max_point' => [991, 965],  // 120 mark
+            'min_value' => 0.0,
+            'max_value' => 120.0,
+            'clockwise' => true,
+            'r_inner'   => 0.40,        // skip the hub and the needle's tail
+            'r_outer'   => 0.95,        // skip tick marks / numbers
+            'needle'    => 'dark',      // 'dark' or 'red'
+            'step_deg'  => 0.5,
+            'decimals'  => 1,
+        ],
+    ],
+
 ];

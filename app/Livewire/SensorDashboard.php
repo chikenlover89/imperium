@@ -20,7 +20,11 @@ class SensorDashboard extends Component
                 ->where('created_at', '>=', now()->subHours(24))
                 ->orderBy('created_at')
                 ->select('device_id', 'raw_payload', 'created_at'),
-        ])->orderByDesc('type')->orderBy('friendly_name')->get();
+        ])
+            ->orderByRaw('CASE type WHEN ? THEN 0 WHEN ? THEN 1 ELSE 2 END', [Device::TYPE_GAUGE_CAMERA, Device::TYPE_WATER_SENSOR])
+            ->orderByDesc('type')
+            ->orderBy('friendly_name')
+            ->get();
         $userTimezone = 'Europe/Riga';
 
         $updated = now();
@@ -31,6 +35,7 @@ class SensorDashboard extends Component
             'online'   => $devices->where('is_online', true)->count(),
             'offline'  => $devices->where('is_online', false)->count(),
             'avg_temp' => $devices
+                ->where('type', '!=', Device::TYPE_GAUGE_CAMERA) // boiler water, not room air
                 ->map(fn($d) => $d->latestReading?->raw_payload['temperature'] ?? null)
                 ->filter()
                 ->avg(),

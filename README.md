@@ -10,6 +10,7 @@ A home automation dashboard for monitoring and controlling Zigbee IoT devices in
 - **Event log** — tracks device events with timestamps; unresolved events are highlighted with alert
 - **Alert sound** — optional audio alert when unresolved events are present, toggleable per session
 - **Weather widget** — current weather for a configured location via Open-Meteo API (temperature, humidity, wind, apparent temperature)
+- **Boiler gauge camera** — reads a dial thermometer through an Android IP Webcam every 3 minutes (see [docs/boiler-gauge.md](docs/boiler-gauge.md))
 - **Local-only controls** — some features are restricted to local network access (Cloudflare traffic is external);
 
 ## Stack

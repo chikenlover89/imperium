@@ -11,6 +11,7 @@ class Device extends Model
     public const TYPE_TH_SENSOR    = 'th_sensor';
     public const TYPE_POWER_SWITCH = 'power_switch';
     public const TYPE_WATER_SENSOR = 'water_sensor';
+    public const TYPE_GAUGE_CAMERA = 'gauge_camera';
     public const TYPE_UNKNOWN      = 'unknown';
 
     protected $fillable = [

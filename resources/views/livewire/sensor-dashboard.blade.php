@@ -66,6 +66,7 @@
 
                     $isPlug        = $device->type === \App\Models\Device::TYPE_POWER_SWITCH;
                     $isWaterSensor = $device->type === \App\Models\Device::TYPE_WATER_SENSOR;
+                    $isGauge       = $device->type === \App\Models\Device::TYPE_GAUGE_CAMERA;
 
                     $lq      = $raw['linkquality'] ?? 0;
                     $lqPct   = round($lq / 255 * 100);
@@ -237,6 +238,60 @@
                                 @endif
                             </div>
 
+                        @elseif ($isGauge)
+                            {{-- ── Gauge Camera layout ── --}}
+                            @php
+                                $contrast      = $raw['contrast'] ?? null;
+                                $confPct       = $contrast !== null ? min(100, round($contrast / 60 * 100)) : 0;
+                                $confColor     = match(true) {
+                                    $contrast === null => 'var(--red)',
+                                    $contrast >= 40    => 'var(--green)',
+                                    $contrast >= 25    => 'var(--yellow)',
+                                    default            => 'var(--orange)',
+                                };
+                            @endphp
+                            <div class="reading-box">
+                                <div class="reading-header">
+                                    <div class="reading-icon temp">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4a3 3 0 116 0v5a5 5 0 11-6 0z"/></svg>
+                                    </div>
+                                    <span class="reading-label">Temp</span>
+                                </div>
+                                @if (array_key_exists('temperature', $raw))
+                                    <div class="reading-value" style="font-size:28px;">
+                                        {{ number_format($raw['temperature'], 1) }}<span class="reading-unit">°C</span>
+                                    </div>
+                                @else
+                                    <div class="reading-stale">No data</div>
+                                @endif
+                            </div>
+
+                            <div class="divider"></div>
+
+                            {{-- Read confidence --}}
+                            <div class="meter-row">
+                                <div class="meter-header">
+                                    <div class="meter-left">
+                                        <svg class="meter-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+                                        <span class="meter-label">Read confidence</span>
+                                    </div>
+                                    <span class="meter-value" style="color: {{ $confColor }}">{{ $contrast ?? 'N/A' }}</span>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill" style="width: {{ $confPct }}%; background: {{ $confColor }}"></div>
+                                </div>
+                            </div>
+
+                            {{-- Last seen + expand toggle --}}
+                            <div class="last-seen-row">
+                                <button class="expand-btn" @click="open=!open" :class="{open:open}" title="Show 24h history">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+                                @if ($device->last_seen_at)
+                                    <span class="last-seen">Last seen {{ $device->last_seen_at->diffForHumans() }}</span>
+                                @endif
+                            </div>
+
                         @else
                             {{-- ── Sensor layout ── --}}
                             <div class="readings">
@@ -362,6 +417,13 @@
                     <div class="graph-panel" :style="open ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
                         <div style="overflow:hidden;">
                             <div class="graph-inner">
+                                @if ($isGauge && $isLocal)
+                                    <template x-if="open">
+                                        <img src="/gauge/snapshot?t={{ $device->last_seen_at?->timestamp }}" alt="Latest gauge shot"
+                                             style="display:block; width:100%; max-width:240px; margin:0 auto 8px; border-radius:6px; image-rendering:auto;">
+                                    </template>
+                                @endif
+
                                 @if ($tempSpark)
                                     <div class="sparkline-section">
                                         <div class="sparkline-header">

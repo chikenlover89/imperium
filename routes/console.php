@@ -10,6 +10,9 @@ Schedule::command('model:prune')->daily();
 // Check once/repeating scheduled events every minute
 Schedule::call(fn () => app(\App\Services\EventService::class)->checkScheduledEvents())->everyMinute();
 
+// Read the dial thermometer through the IP Webcam camera
+Schedule::command('gauge:read')->everyThreeMinutes()->withoutOverlapping();
+
 // Mark devices offline if no data received recently.
 // Water sensors report rarely (only on state change / heartbeat), so they get a 24h grace period.
 Schedule::call(function () {
