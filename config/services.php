@@ -39,7 +39,7 @@ return [
     'gauge_camera' => [
         'url'          => env('GAUGE_CAMERA_URL', 'http://192.168.8.83:8081'),
         'name'         => env('GAUGE_CAMERA_NAME', 'Boiler Gauge'),
-        'settle_secs'  => 3,    // wait after torch + focus before taking the shot
+        'settle_secs'  => 5,    // wait after torch + focus before taking the shot
         'min_contrast' => 15,   // below this the needle wasn't clearly found (dark, glare, camera moved)
 
         // A change bigger than max_jump (°C) since a reading less than jump_window_mins old
