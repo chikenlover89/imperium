@@ -45,6 +45,32 @@ class EventService
     }
 
     /**
+     * Fire a "Water leak" event when a water sensor reports a leak — at most once per day.
+     * The event is created per device on first leak, so it can be deactivated like any other.
+     */
+    public function checkWaterLeak(Device $device, DeviceReading $reading): void
+    {
+        if ($device->type !== Device::TYPE_WATER_SENSOR || empty($reading->raw_payload['water_leak'])) {
+            return;
+        }
+
+        $event = Event::firstOrCreate(
+            ['type' => Event::TYPE_DEVICE_ALERT, 'device_id' => $device->id, 'name' => 'Water leak'],
+            ['description' => 'Leak detected by water sensor', 'is_active' => true]
+        );
+
+        if (! $event->is_active) {
+            return;
+        }
+
+        if ($event->logs()->where('occurred_at', '>=', today())->exists()) {
+            return;
+        }
+
+        $this->fire($event, ['device' => $device->friendly_name]);
+    }
+
+    /**
      * Check once and repeating scheduled events. Run every minute via scheduler.
      */
     public function checkScheduledEvents(): void

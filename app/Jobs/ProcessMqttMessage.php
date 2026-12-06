@@ -106,7 +106,8 @@ class ProcessMqttMessage
             || isset($data['battery'])
             || isset($data['linkquality'])
             || isset($data['power'])
-            || isset($data['state']);
+            || isset($data['state'])
+            || isset($data['water_leak']);
 
         if (!$hasSensorData) {
             return;
@@ -120,6 +121,8 @@ class ProcessMqttMessage
             'created_at'  => now(),
         ]);
 
-        app(EventService::class)->checkDeviceAlerts($device, $reading);
+        $eventService = app(EventService::class);
+        $eventService->checkDeviceAlerts($device, $reading);
+        $eventService->checkWaterLeak($device, $reading);
     }
 }
