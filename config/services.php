@@ -52,9 +52,9 @@ return [
         // Pixel coordinates in the camera's full-resolution shot (1920x1080).
         // Run `php artisan gauge:read` and check storage/app/private/gauge/latest.jpg after moving the camera.
         'calibration' => [
-            'center'    => [955, 931],  // needle pivot
-            'min_point' => [915, 962],  // 0 mark
-            'max_point' => [991, 965],  // 120 mark
+            'center'    => [980, 882],  // needle pivot
+            'min_point' => [942, 915],  // 0 mark
+            'max_point' => [1013, 917], // 120 mark
             'min_value' => 0.0,
             'max_value' => 120.0,
             'clockwise' => true,
